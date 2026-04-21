@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>绣语无界 · 汉绣非遗传承 | 毛玻璃·华丽珍藏</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- 优雅字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #2b1a12;  
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(200, 140, 100, 0.25) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(150, 80, 60, 0.3) 0%, transparent 40%),
+        url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M10 10 L20 5 L30 10 L25 20 L15 20 Z" fill="%23b44c3a" opacity="0.08" /%3E%3Cpath d="M60 40 L70 35 L80 40 L75 50 L65 50 Z" fill="%23c9a87c" opacity="0.06" /%3E%3Cpath d="M15 70 L25 65 L35 70 L30 80 L20 80 Z" fill="%23d4a88c" opacity="0.08" /%3E%3Cpath d="M70 80 L80 75 L90 80 L85 90 L75 90 Z" fill="%23a45e40" opacity="0.07" /%3E%3C/svg%3E');
+      background-repeat: repeat, repeat, repeat;
+      background-size: cover, cover, 180px;
+      background-blend-mode: overlay;
+      height: 100vh;
+      overflow: hidden;
+      color: #f0e7e0;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, rgba(230, 200, 160, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    :root {
+      --primary: #d47b5e;
+      --primary-glow: #e6a58a;
+      --gold: #d4b48c;
+      --gold-light: #eedbc8;
+      --glass-bg: rgba(30, 20, 16, 0.28);
+      --glass-border: rgba(220, 180, 150, 0.25);
+      --card-glass: rgba(25, 18, 14, 0.35);
+      --text-light: #f3e7df;
+      --text-soft: #dccfc4;
+      --shadow-glass: 0 20px 40px -12px rgba(0,0,0,0.35), 0 0 0 1px rgba(210, 160, 120, 0.12) inset;
+      --shadow-card: 0 15px 30px -10px rgba(0,0,0,0.4), 0 0 0 1px rgba(230, 190, 150, 0.2) inset;
+      --transition: all 0.35s cubic-bezier(0.15, 0.75, 0.4, 1);
+    }
+
+    .app { display: flex; height: 100vh; width: 100%; position: relative; z-index: 5; backdrop-filter: blur(2px); }
+
+    /* 侧边栏 */
+    .sidebar {
+      width: 300px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-right: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      padding: 32px 18px 28px;
+      box-shadow: 8px 0 30px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(230, 200, 170, 0.08);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      transition: transform 0.4s ease;
+      z-index: 30;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #a47b64; border-radius: 20px; }
+
+    .logo-area { padding: 0 4px 24px; border-bottom: 1px solid rgba(210, 170, 140, 0.25); margin-bottom: 20px; }
+    .logo {
+      display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 1.8rem;
+      letter-spacing: 2px; color: #f5ddd0; font-family: 'Cormorant Garamond', serif;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .logo i {
+      font-size: 2.4rem; 
+      background: rgba(180, 100, 70, 0.25);
+      backdrop-filter: blur(4px);
+      padding: 12px; border-radius: 20px; 
+      color: #f0cfbc;
+      box-shadow: inset 0 2px 6px rgba(255,220,180,0.2), 0 6px 12px rgba(0,0,0,0.2);
+      border: 1px solid rgba(230, 180, 140, 0.3);
+    }
+    .logo span {
+      background: linear-gradient(145deg, #f2cfbc 0%, #d49a7a 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .subhead {
+      font-size: 0.8rem; color: #cfbcae; margin-top: 8px; padding-left: 8px;
+      font-style: italic; letter-spacing: 1.5px; text-transform: uppercase;
+      text-shadow: 0 2px 6px black;
+    }
+
+    .role-switch {
+      display: flex; margin-top: 20px; 
+      background: rgba(40, 25, 18, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 48px; padding: 4px; 
+      border: 1px solid rgba(210, 160, 130, 0.3);
+    }
+    .role-btn {
+      flex: 1; background: transparent; border: none; padding: 8px 4px; font-size: 0.7rem;
+      font-weight: 600; color: #ccb9aa; border-radius: 30px; cursor: pointer;
+      transition: var(--transition); text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .role-btn.active { 
+      background: rgba(210, 140, 100, 0.35); 
+      backdrop-filter: blur(10px);
+      color: #ffede3; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,220,180,0.3);
+      border: 1px solid rgba(240, 190, 150, 0.5);
+    }
+
+    .nav-menu { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-item {
+      display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 20px;
+      font-weight: 500; color: #dfcec0; background: transparent; border: none;
+      cursor: pointer; transition: var(--transition); text-align: left; font-size: 1rem;
+      width: 100%; border-left: 3px solid transparent; 
+      backdrop-filter: blur(4px);
+    }
+    .nav-item i { width: 26px; font-size: 1.2rem; color: #c9aa94; }
+    .nav-item:hover { 
+      background: rgba(140, 90, 70, 0.25); 
+      backdrop-filter: blur(10px);
+      color: #ffe6d8; 
+      border-left: 3px solid var(--gold); 
+      padding-left: 24px; 
+    }
+    .nav-item.active { 
+      background: rgba(180, 110, 80, 0.35); 
+      backdrop-filter: blur(12px);
+      color: #fff2e8; font-weight: 600; 
+      border-left: 4px solid var(--primary);
+      box-shadow: inset 0 0 12px rgba(230, 180, 140, 0.15);
+    }
+
+    .footer-note { margin-top: 24px; padding: 20px 12px 8px; color: #bc9f8c; font-size: 0.8rem; border-top: 1px dashed rgba(200,160,130,0.3); text-align: center; backdrop-filter: blur(4px); }
+
+    /* 右侧内容 */
+    .main-content { flex: 1; overflow-y: auto; padding: 0; background: transparent; scroll-behavior: smooth; position: relative; }
+    .content-wrapper { padding: 32px 40px 60px; max-width: 1440px; margin: 0 auto; }
+
+    .mobile-header {
+      display: none; align-items: center; padding: 12px 20px; 
+      background: rgba(30, 18, 12, 0.5); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(200,150,110,0.3); position: sticky; top: 0; z-index: 25;
+    }
+    .menu-toggle { background: none; border: none; font-size: 1.8rem; color: #ebd5c4; cursor: pointer; }
+    .mobile-logo { font-weight: 600; font-size: 1.6rem; color: #efcdb8; letter-spacing: 2px; font-family: 'Cormorant Garamond', serif; }
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(10,5,2,0.5); backdrop-filter: blur(8px); z-index: 20; }
+
+    /* Hero */
+    .hero-section {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px;
+      padding: 24px 0 12px; border-bottom: 1px solid rgba(210,160,120,0.3);
+    }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 600; line-height: 1.2; color: #fae3d4; text-shadow: 0 6px 14px black; }
+    .hero-title span { display: block; font-size: 1.6rem; font-weight: 400; color: #e6b69b; margin-top: 8px; letter-spacing: 4px; }
+    .hero-desc { max-width: 400px; color: #e0cfc1; font-size: 1rem; border-left: 2px solid var(--gold); padding-left: 24px; }
+
+    /* 关于卡片 */
+    .about-card {
+      background: rgba(30, 18, 12, 0.3);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 40px; padding: 32px; 
+      border: 1px solid rgba(220, 170, 130, 0.3);
+      box-shadow: var(--shadow-glass);
+      position: relative; overflow: hidden; margin-bottom: 40px;
+      background-image: url('data:image/svg+xml,%3Csvg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M20 30 L35 20 L45 30 L35 45 L20 40 Z" fill="%23d4a373" opacity="0.06" /%3E%3Cpath d="M70 20 L85 15 L95 25 L85 35 L70 30 Z" fill="%23b07d5b" opacity="0.05" /%3E%3C/svg%3E');
+      background-repeat: repeat;
+    }
+    .about-card h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 18px;
+      color: #f7dfd0; display: flex; align-items: center; gap: 12px; 
+      text-shadow: 0 2px 8px black;
+    }
+    .about-text { color: #ecdacd; line-height: 1.8; font-size: 1rem; }
+
+    /* 搜索区 */
+    .search-section { 
+      margin-bottom: 40px; 
+      background: rgba(25, 15, 10, 0.3);
+      backdrop-filter: blur(18px);
+      padding: 24px 32px; border-radius: 60px; 
+      box-shadow: var(--shadow-glass); border: 1px solid rgba(210, 150, 110, 0.3);
+    }
+    .filter-switch { display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+    .filter-btn {
+      background: rgba(40, 25, 18, 0.4); backdrop-filter: blur(8px);
+      border: 1px solid rgba(200, 150, 110, 0.4); padding: 10px 20px; border-radius: 40px;
+      font-weight: 500; color: #e6cfbe; cursor: pointer; transition: var(--transition);
+      font-size: 0.9rem; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .filter-btn i { margin-right: 6px; color: #deb887; }
+    .filter-btn.active { 
+      background: rgba(200, 120, 80, 0.45); 
+      border-color: #e6a07e; color: #fff1e7; 
+      box-shadow: 0 0 15px rgba(230, 150, 110, 0.3);
+    }
+    .search-box-wrapper {
+      display: flex; align-items: center; background: rgba(20, 12, 8, 0.5); backdrop-filter: blur(12px);
+      border-radius: 60px; padding: 4px 4px 4px 28px; 
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 6px 12px rgba(0,0,0,0.2); 
+      border: 1px solid rgba(210, 160, 120, 0.4);
+    }
+    .search-box-wrapper input { 
+      flex: 1; border: none; padding: 16px 8px 16px 0; font-size: 1rem;
+      background: transparent; outline: none; color: #f2e0d2; 
+    }
+    .search-box-wrapper input::placeholder { color: #b9a08e; }
+    .search-btn {
+      background: rgba(180, 100, 70, 0.5); backdrop-filter: blur(8px);
+      border: 1px solid rgba(240, 180, 140, 0.5); color: #fff1e4; 
+      width: 56px; height: 56px; border-radius: 50%; 
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 4px 10px black;
+    }
+
+    /* 分类区块 */
+    .category-section { margin-bottom: 64px; scroll-margin-top: 24px; }
+    .category-title {
+      font-size: 2.8rem; font-weight: 600; margin-bottom: 20px; color: #f2ded0;
+      display: flex; align-items: center; border-bottom: 2px solid rgba(210, 160, 120, 0.5);
+      padding-bottom: 18px; font-family: 'Cormorant Garamond', serif;
+      text-shadow: 0 4px 12px black;
+    }
+    .category-title i {
+      color: #e9bfa4; margin-right: 20px; font-size: 2.4rem;
+      background: rgba(130, 70, 50, 0.25); backdrop-filter: blur(6px);
+      padding: 12px; border-radius: 24px;
+      border: 1px solid rgba(230, 180, 140, 0.3);
+    }
+    .subcat-tabs {
+      display: flex; gap: 12px; margin-bottom: 32px; border-bottom: 1px solid rgba(180, 130, 100, 0.4);
+      padding-bottom: 8px;
+    }
+    .subcat-tab {
+      background: transparent; border: none; padding: 12px 28px; font-size: 1.05rem;
+      font-weight: 500; color: #dac1b0; border-radius: 0; cursor: pointer;
+      border-bottom: 3px solid transparent; transition: var(--transition);
+      text-shadow: 0 2px 4px black;
+    }
+    .subcat-tab.active { color: #ffe3d2; font-weight: 600; border-bottom: 3px solid var(--primary); }
+
+    /* 卡片网格 */
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px;
+    }
+    .nav-card {
+      background: rgba(25, 16, 10, 0.4);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 32px; padding: 24px 20px;
+      display: flex; align-items: flex-start; gap: 18px; 
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(220, 170, 130, 0.25);
+      transition: var(--transition); text-decoration: none; color: inherit;
+    }
+    .nav-card:hover { 
+      transform: translateY(-6px); 
+      background: rgba(40, 24, 16, 0.5);
+      box-shadow: 0 24px 40px -12px black, 0 0 0 1px rgba(240, 190, 150, 0.3) inset;
+      border-color: rgba(230, 170, 130, 0.5);
+    }
+    .card-icon {
+      font-size: 2.5rem; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+      background: rgba(150, 90, 70, 0.25); backdrop-filter: blur(6px);
+      border-radius: 24px; color: #f0cfba;
+      border: 1px solid rgba(240, 190, 150, 0.3);
+    }
+    .card-title { font-weight: 650; font-size: 1.25rem; margin-bottom: 8px; color: #f7e2d2; }
+    .card-desc { font-size: 0.9rem; color: #dac1b0; margin-bottom: 12px; }
+    .badge-hand { 
+      background: rgba(180, 120, 90, 0.35); backdrop-filter: blur(4px);
+      padding: 4px 14px; border-radius: 40px; font-size: 0.7rem; color: #f2d9c9; 
+      border: 1px solid rgba(230, 180, 140, 0.3);
+    }
+    .feature-tag { 
+      background: rgba(200, 160, 120, 0.2); backdrop-filter: blur(4px);
+      border-radius: 30px; padding: 3px 12px; font-size: 0.7rem; margin-right: 8px; color: #eed3c0;
+    }
+
+    /* Footer */
+    .museum-footer {
+      margin-top: 60px; padding-top: 32px; border-top: 1px solid rgba(200,150,110,0.3);
+      display: flex; justify-content: space-between; color: #cfb6a4; font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    @media screen and (max-width: 768px) {
+      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); width: 280px; z-index: 50; }
+      .sidebar.show { transform: translateX(0); }
+      .mobile-header { display: flex; }
+      .sidebar-overlay.show { display: block; }
+      .content-wrapper { padding: 20px 16px 40px; }
+      .hero-section { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .hero-title { font-size: 2.8rem; }
+      .filter-switch { gap: 6px; }
+      .filter-btn { padding: 8px 12px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <div class="logo"><i class="fas fa-feather-alt"></i><span>绣语无界</span></div>
+      <div class="subhead">Silent Embroidery · Boundless Heritage</div>
+      <div class="role-switch" id="roleSwitch">
+        <button class="role-btn active" data-role="learner">学员</button>
+        <button class="role-btn" data-role="teacher">教师</button>
+        <button class="role-btn" data-role="enterprise">企业</button>
+      </div>
+    </div>
+    <nav class="nav-menu" id="navMenu"></nav>
+    <div class="footer-note"><i class="fas fa-hands"></i> 聋听协作 · AR手语<br>© 绣语无界</div>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="mobile-header">
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      <span class="mobile-logo"><i class="fas fa-feather-alt"></i> 绣语无界</span>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="hero-section">
+        <div class="hero-title">绣语无界<span>跨越无声的锦绣对话</span></div>
+        <div class="hero-desc">非物质文化遗产汉绣 · 聋听协作数字化传承<br>AR手语教学 · 纹样IP · 听障就业赋能</div>
+      </div>
+
+      <div class="about-card">
+        <h3><i class="fas fa-scroll"></i> 关于绣语无界</h3>
+        <div class="about-text">
+          <p>项目依托武汉市第一聋哑学校已成功实践的“聋听协作”汉绣教学经验，通过数字化、标准化与平台化改造，同步应对非遗传承断裂与听障群体高质量就业不足的双重挑战。平台核心创新为“AR+手语”无障碍教学系统，并建立标准化汉绣手语资源库，打造集教学、社区与文创电商于一体的综合服务平台。聋人教师以手语传递纹样内涵，听人教师专注技法指导，形成技能培训—艺术创作—产品销售可持续闭环。</p>
+        </div>
+      </div>
+
+      <!-- 筛选栏：图标已全部稳定，传承故事使用 fa-scroll -->
+      <section class="search-section">
+        <div class="filter-switch" id="filterSwitch">
+          <button class="filter-btn" data-filter="heritage"><i class="fas fa-gem"></i> 汉绣瑰宝</button>
+          <button class="filter-btn" data-filter="course"><i class="fas fa-chalkboard-user"></i> 技艺传习</button>
+          <button class="filter-btn" data-filter="community"><i class="fas fa-users"></i> 创作者社区</button>
+          <button class="filter-btn" data-filter="story"><i class="fas fa-scroll"></i> 传承故事</button>
+          <button class="filter-btn active" data-filter="artwork"><i class="fas fa-store"></i> 绣品商城</button>
+          <button class="filter-btn" data-filter="ip"><i class="fas fa-copyright"></i> 纹样IP</button>
+        </div>
+        <div class="search-box-wrapper">
+          <input type="text" placeholder="探寻针法、纹样或绣娘故事…" id="searchInput">
+          <button class="search-btn" id="searchButton"><i class="fas fa-search"></i></button>
+        </div>
+      </section>
+
+      <div id="dynamicContent"></div>
+
+      <footer class="museum-footer">
+        <div><i class="far fa-copyright"></i> 2026 绣语无界 · 非遗助残示范项目</div>
+        <div><i class="fas fa-phone-alt"></i> 027-1234 5678 &nbsp;|&nbsp; <i class="far fa-envelope"></i> contact@xiuyu.org</div>
+        <div>网站导航 · 隐私政策 · 加入我们</div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+  (function(){
+    // 板块数据 —— 传承故事图标改用 fa-scroll
+    const categoriesData = [
+      { id: 'heritage', name: '汉绣瑰宝', icon: 'fa-gem', subcats: [
+        { name: '🏛️ 大师典藏', cards: [{ icon:'fa-crown',title:'《龙凤呈祥》',desc:'任本荣 · 汉绣国家级传承人',badge:'馆藏级'},{ icon:'fa-mountain',title:'《楚韵·九凤》',desc:'黄圣辉 · 独创蹦龙针法',badge:'非遗瑰宝'},{ icon:'fa-fan',title:'《古琴台》',desc:'张先松 · 虚实结合',badge:'工艺美术大师'}] },
+        { name: '🤟 听障创作', cards: [{ icon:'fa-feather',title:'凤穿牡丹',desc:'聋人绣娘 · 孤品',badge:'手语故事',price:'收藏级'},{ icon:'fa-dragon',title:'楚风龙纹',desc:'原创纹样',badge:'唯一编号',price:'孤品'},{ icon:'fa-leaf',title:'四季花卉',desc:'学员毕业创作',badge:'学员作品',price:'非卖品'},{ icon:'fa-fan',title:'团扇·幽兰',desc:'双面绣雅礼',badge:'公益标识',price:'￥158'}] }
+      ]},
+      { id: 'teaching', name: '技艺传习', icon: 'fa-chalkboard-user', subcats: [
+        { name: '🎬 手语视频课程', cards: [{ icon:'fa-hand',title:'齐针·基础',desc:'AR动态针法+手语',badge:'双轨视频'},{ icon:'fa-hand-peace',title:'滚针技法',desc:'聋人教师示范',badge:'3D针法'}] },
+        { name: '📖 术语手语库', cards: [{ icon:'fa-book-open',title:'针法手语',desc:'标准手语视频',badge:'视频词条'},{ icon:'fa-arrows-spin',title:'AR针法扫描',desc:'手机扫描看3D演示',badge:'沉浸学习',action:'ar'}] }
+      ]},
+      { id: 'community', name: '创作者社区', icon: 'fa-users', subcats: [{ name: '🌟 作品墙', cards: [{ icon:'fa-image',title:'毕业创作展',desc:'点赞互动',badge:'积分奖励'}] }] },
+      { id: 'stories', name: '传承故事', icon: 'fa-scroll', subcats: [{ name: '📽️ 微纪录片', cards: [{ icon:'fa-video',title:'指尖上的无声世界',desc:'从学员到助教',badge:'真实故事'}] }] },
+      { id: 'shop', name: '绣品商城', icon: 'fa-store', subcats: [
+        { name: '🛍️ 文创雅物', cards: [{ icon:'fa-bookmark',title:'樱花书签',desc:'武大联名',badge:'高校IP',price:'￥39'},{ icon:'fa-fan',title:'团扇·幽兰',desc:'轻奢伴手礼',badge:'公益标识',price:'￥158'}] },
+        { name: '✨ 孤品珍藏', cards: [{ icon:'fa-crown',title:'凤穿牡丹',desc:'附手语故事',badge:'唯一编号',price:'￥6800'}] }
+      ]},
+      { id: 'ip', name: '纹样IP', icon: 'fa-copyright', subcats: [{ name: '🎨 授权纹样库', cards: [{ icon:'fa-dragon',title:'楚凤纹',desc:'听障学员原创',badge:'独家授权'}] }] }
+    ];
+
+    const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebarOverlay');
+    const menuToggle = document.getElementById('menuToggle'), navMenu = document.getElementById('navMenu');
+    const dynamicContent = document.getElementById('dynamicContent'), mainContent = document.getElementById('mainContent');
+    let activeCategoryId = 'heritage', currentFilter = 'artwork';
+
+    function renderSidebarNav() {
+      navMenu.innerHTML = '';
+      categoriesData.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'nav-item'; btn.dataset.category = cat.id;
+        btn.innerHTML = `<i class="fas ${cat.icon}"></i><span>${cat.name}</span>`;
+        btn.addEventListener('click', () => { scrollToCategory(cat.id); if (window.innerWidth <= 768) closeSidebar(); });
+        navMenu.appendChild(btn);
+      });
+      updateActiveNav(activeCategoryId);
+    }
+
+    function renderContent() {
+      let html = '';
+      categoriesData.forEach(cat => {
+        html += `<section class="category-section" id="category-${cat.id}"><div class="category-title"><i class="fas ${cat.icon}"></i> ${cat.name}</div>`;
+        html += `<div class="subcat-tabs" data-category="${cat.id}">`;
+        cat.subcats.forEach((sub, idx) => html += `<button class="subcat-tab ${idx===0?'active':''}" data-subindex="${idx}" data-category="${cat.id}">${sub.name}</button>`);
+        html += `</div><div class="card-grid" id="grid-${cat.id}"></div></section>`;
+      });
+      dynamicContent.innerHTML = html;
+      categoriesData.forEach(cat => renderCardGrid(cat.id, 0));
+      document.querySelectorAll('.subcat-tab').forEach(tab => tab.addEventListener('click', (e) => {
+        const categoryId = tab.dataset.category, subIndex = parseInt(tab.dataset.subindex);
+        tab.closest('.subcat-tabs').querySelectorAll('.subcat-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active'); renderCardGrid(categoryId, subIndex);
+      }));
+    }
+
+    function renderCardGrid(catId, subIdx) {
+      const cat = categoriesData.find(c => c.id === catId); if(!cat) return;
+      const sub = cat.subcats[subIdx], grid = document.getElementById(`grid-${catId}`);
+      let cards = sub.cards;
+      
+      // 过滤逻辑优化，确保传承故事卡片能正确显示
+      if (currentFilter === 'heritage' && catId !== 'heritage') cards = [];
+      else if (currentFilter === 'course' && catId !== 'teaching') cards = [];
+      else if (currentFilter === 'community' && catId !== 'community') cards = [];
+      else if (currentFilter === 'story' && catId !== 'stories') cards = [];
+      else if (currentFilter === 'artwork' && catId !== 'shop') cards = [];
+      else if (currentFilter === 'ip' && catId !== 'ip') cards = [];
+      
+      grid.innerHTML = cards.map(c => `
+        <a class="nav-card" href="${c.url||'#'}" onclick="handleCardClick(event,'${c.action||''}')">
+          <div class="card-icon"><i class="fas ${c.icon}"></i></div><div class="card-content">
+            <div class="card-title">${c.title}</div><div class="card-desc">${c.desc}</div>
+            ${c.tags?c.tags.map(t=>`<span class="feature-tag">${t}</span>`).join(''):''}
+            <span class="badge-hand"><i class="fas fa-hands-asl-interpreting"></i> ${c.badge}</span>
+            ${c.price?`<div style="font-weight:600;color:#e6b69b;margin-top:8px;">${c.price}</div>`:''}
+          </div>
+        </a>`).join('') || '<div style="grid-column:1/-1;padding:32px;text-align:center;color:#dac1b0;">✨ 暂无内容，试试其他筛选</div>';
+    }
+
+    window.handleCardClick = (e, action) => { if(action==='ar'){ e.preventDefault(); alert('📱 AR针法演示：扫描图案，3D动态针法+手语讲解。'); }};
+
+    function applyFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector(`.filter-btn[data-filter="${f}"]`).classList.add('active');
+      categoriesData.forEach(c => { const t = document.querySelector(`.subcat-tab.active[data-category="${c.id}"]`); renderCardGrid(c.id, t?parseInt(t.dataset.subindex):0); });
+    }
+
+    function scrollToCategory(id) { document.getElementById(`category-${id}`)?.scrollIntoView({behavior:'smooth'}); activeCategoryId=id; updateActiveNav(id); }
+    function updateActiveNav(id) { document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.category===id)); }
+    function openSidebar() { sidebar.classList.add('show'); overlay.classList.add('show'); }
+    function closeSidebar() { sidebar.classList.remove('show'); overlay.classList.remove('show'); }
+    function performSearch() { alert(`🔍 搜索“${document.getElementById('searchInput').value.trim() || '...'}”`); }
+
+    function init() {
+      renderSidebarNav(); renderContent();
+      document.querySelectorAll('.filter-btn').forEach(b => { 
+        b.addEventListener('click', ()=> applyFilter(b.dataset.filter)); 
+        if(b.dataset.filter === 'artwork') b.classList.add('active');
+      });
+      document.querySelectorAll('.role-btn').forEach(b => b.addEventListener('click', ()=>{ document.querySelectorAll('.role-btn').forEach(r=>r.classList.remove('active')); b.classList.add('active'); }));
+      menuToggle.addEventListener('click', openSidebar); overlay.addEventListener('click', closeSidebar);
+      mainContent.addEventListener('scroll', ()=>{
+        const sections = [...document.querySelectorAll('.category-section')]; let cur = null;
+        for(let s of sections) if(mainContent.scrollTop >= s.offsetTop - 200) cur = s;
+        if(cur){ const id = cur.dataset.category; if(id!==activeCategoryId){ activeCategoryId=id; updateActiveNav(id); }}
+      });
+      document.getElementById('searchButton').addEventListener('click', performSearch);
+      document.getElementById('searchInput').addEventListener('keypress', e => { if(e.key==='Enter') performSearch(); });
+      setTimeout(() => scrollToCategory('heritage'), 100);
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
